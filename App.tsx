@@ -807,156 +807,161 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFAF0] font-sans selection:bg-primary-100 selection:text-primary-900 flex">
-      {/* Mobile Sidebar Overlay */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm"
-          onClick={() => setIsSidebarOpen(false)}
-        ></div>
-      )}
+    <div className="min-h-screen bg-[#FFFAF0] flex justify-center items-center overflow-hidden lg:p-10 font-sans selection:bg-primary-100 selection:text-primary-900">
+      
+      {/* 70% Ratio App Container */}
+      <div className="relative w-full lg:w-[70vw] h-full lg:h-[90vh] bg-white lg:rounded-[2.5rem] lg:shadow-[0_20px_50px_rgba(0,0,0,0.1)] overflow-hidden flex flex-col lg:flex-row border border-white/20 backdrop-blur-xl">
+        
+        {/* Mobile Sidebar Overlay */}
+        {isSidebarOpen && (
+          <div 
+            className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm"
+            onClick={() => setIsSidebarOpen(false)}
+          ></div>
+        )}
 
-      {/* Sidebar */}
-      <aside className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'} shadow-2xl lg:shadow-none`}>
-        <div className="h-full flex flex-col">
-          <div className="p-6 border-b border-slate-100">
-             <div className="flex items-center gap-3">
-               <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-500 shadow-md flex-shrink-0">
-                 <img src={EDUSPARK_AVATAR} alt="Edu Spark AI" className="w-full h-full object-cover" />
+        {/* Sidebar */}
+        <aside className={`fixed lg:relative top-0 left-0 z-50 h-screen lg:h-full w-72 bg-white border-r border-slate-100 transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'} shadow-2xl lg:shadow-none flex-shrink-0`}>
+          <div className="h-full flex flex-col">
+            <div className="p-6 border-b border-slate-50">
+               <div className="flex items-center gap-3">
+                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-500 shadow-md flex-shrink-0">
+                   <img src={EDUSPARK_AVATAR} alt="Edu Spark AI" className="w-full h-full object-cover" />
+                 </div>
+                 <div>
+                   <h1 className="text-xl font-bold text-slate-900 tracking-tight">Edu Spark AI</h1>
+                   <p className="text-xs text-slate-500 font-medium">AI Study Buddy</p>
+                 </div>
                </div>
-               <div>
-                 <h1 className="text-xl font-bold text-slate-900 tracking-tight">Edu Spark AI</h1>
-                 <p className="text-xs text-slate-500 font-medium">Your AI Study Buddy</p>
-               </div>
-             </div>
-          </div>
+            </div>
 
-          <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1 custom-scrollbar">
-            {navItems.map((item) => {
-              const isActive = mode === item.id;
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    // Auth Check for nav items except Dashboard
-                    if (item.id !== AppMode.DASHBOARD && !user) {
-                      setShowAuthModal(true);
-                      setIsSidebarOpen(false); // Close sidebar on mobile
-                    } else {
-                      setMode(item.id);
-                      setDashboardView('OVERVIEW');
-                      setSummaryContent('');
-                      setEssayContent('');
-                      setQuizData(null);
-                      setExistingQuizScore(undefined);
-                      setCurrentHistoryId(null);
-                      setError(null);
-                      setFormData(INITIAL_FORM_DATA);
-                    }
-                  }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
-                    isActive 
-                      ? 'bg-primary-50 text-primary-700 font-semibold shadow-sm' 
-                      : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
-                  }`}
-                >
-                  <Icon className={`w-5 h-5 ${isActive ? 'text-primary-600' : 'text-slate-400 group-hover:text-slate-600'}`} />
-                  {item.label}
-                  {!user && item.id !== AppMode.DASHBOARD && (
-                     <div className="ml-auto">
-                        <ArrowLeft className="w-3 h-3 text-slate-300 rotate-180" />
-                     </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+            <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1 custom-scrollbar">
+              {navItems.map((item) => {
+                const isActive = mode === item.id;
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      if (item.id !== AppMode.DASHBOARD && !user) {
+                        setShowAuthModal(true);
+                        setIsSidebarOpen(false);
+                      } else {
+                        setMode(item.id);
+                        setDashboardView('OVERVIEW');
+                        setSummaryContent('');
+                        setEssayContent('');
+                        setQuizData(null);
+                        setExistingQuizScore(undefined);
+                        setCurrentHistoryId(null);
+                        setError(null);
+                        setFormData(INITIAL_FORM_DATA);
+                      }
+                    }}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
+                      isActive 
+                        ? 'bg-primary-50 text-primary-700 font-semibold shadow-sm' 
+                        : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+                    }`}
+                  >
+                    <Icon className={`w-5 h-5 ${isActive ? 'text-primary-600' : 'text-slate-400 group-hover:text-slate-600'}`} />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="p-4 border-t border-slate-100 space-y-3">
-            {user ? (
-               <>
-                <button
-                   onClick={() => setMode(AppMode.PROFILE)} 
-                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${mode === AppMode.PROFILE ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-600 hover:bg-slate-50'}`}
-                >
-                  <div className="w-8 h-8 rounded-full bg-primary-100 border border-primary-200 flex items-center justify-center overflow-hidden">
-                    {userProfile.photoURL ? (
-                      <img src={userProfile.photoURL} alt="User" className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="font-bold text-primary-700 text-xs">{(userProfile.displayName || user.email || 'U').charAt(0).toUpperCase()}</span>
-                    )}
-                  </div>
-                  <div className="flex-1 text-left overflow-hidden">
-                    <p className="text-sm font-medium truncate">{userProfile.displayName || 'Scholar'}</p>
-                    <p className="text-xs text-slate-400 truncate">{user.email}</p>
-                  </div>
-                </button>
+            <div className="p-4 border-t border-slate-50 space-y-3">
+              {user ? (
+                 <>
+                  <button
+                     onClick={() => setMode(AppMode.PROFILE)} 
+                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all ${mode === AppMode.PROFILE ? 'bg-slate-50 text-slate-900 font-semibold' : 'text-slate-600 hover:bg-slate-50'}`}
+                  >
+                    <div className="w-8 h-8 rounded-full bg-primary-100 border border-primary-200 flex items-center justify-center overflow-hidden flex-shrink-0">
+                      {userProfile.photoURL ? (
+                        <img src={userProfile.photoURL} alt="User" className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="font-bold text-primary-700 text-xs">{(userProfile.displayName || user.email || 'U').charAt(0).toUpperCase()}</span>
+                      )}
+                    </div>
+                    <div className="flex-1 text-left overflow-hidden">
+                      <p className="text-sm font-medium truncate">{userProfile.displayName || 'Scholar'}</p>
+                      <p className="text-[10px] text-slate-400 truncate">{user.email}</p>
+                    </div>
+                  </button>
+                  <button 
+                    onClick={handleLogout}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    Sign Out
+                  </button>
+                 </>
+              ) : (
                 <button 
-                  onClick={handleLogout}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  onClick={() => setShowAuthModal(true)}
+                  className="w-full py-3 bg-slate-900 text-white rounded-xl font-medium shadow-lg shadow-slate-900/20 hover:bg-slate-800 transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
-                  Sign Out
+                  Sign In
                 </button>
-               </>
-            ) : (
-              <button 
-                onClick={() => setShowAuthModal(true)}
-                className="w-full py-3 bg-slate-900 text-white rounded-xl font-medium shadow-lg shadow-slate-900/20 hover:bg-slate-800 transition-colors"
-              >
-                Sign In
-              </button>
-            )}
-             
-            {user && (
-              <button 
-                onClick={() => setShowPremiumModal(true)}
-                className="w-full py-2.5 bg-gradient-to-r from-amber-200 to-yellow-400 hover:from-amber-300 hover:to-yellow-500 text-amber-900 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
-              >
-                <Crown className="w-4 h-4" />
-                Upgrade Plan
-              </button>
-            )}
+              )}
+               
+              {user && (
+                <button 
+                  onClick={() => setShowPremiumModal(true)}
+                  className="w-full py-2.5 bg-gradient-to-r from-amber-100 to-yellow-300 hover:from-amber-200 hover:to-yellow-400 text-amber-900 rounded-xl font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
+                >
+                  <Crown className="w-3.5 h-3.5" />
+                  Upgrade Plan
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
-        {/* Header */}
-        <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 h-16 flex items-center justify-between px-6 sticky top-0 z-30">
-          <div className="flex items-center gap-4">
-             <button 
-              onClick={() => setIsSidebarOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-slate-500 hover:bg-slate-100 rounded-lg"
-             >
-               <Menu className="w-6 h-6" />
-             </button>
-             <h2 className="text-lg font-bold text-slate-800">
-               {/* Show Edu Spark AI on Mobile or when Dashboard is active, otherwise show nav label */}
-               {mode === AppMode.DASHBOARD ? 'Edu Spark AI' : 
-                (navItems.find(n => n.id === mode)?.label || 'Edu Spark AI')}
-             </h2>
-          </div>
+        {/* Main Content Area */}
+        <div className="flex-1 min-w-0 flex flex-col h-full bg-white relative">
           
-          <div className="flex items-center gap-4">
-            {user && (
-              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full">
-                <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
-                <span className="text-sm font-bold text-slate-700">{userProfile.credits}</span>
-              </div>
-            )}
-          </div>
-        </header>
+          {/* Header */}
+          <header className="bg-white/80 backdrop-blur-md border-b border-slate-100 h-16 flex items-center justify-between px-6 sticky top-0 z-30">
+            <div className="flex items-center gap-4">
+               <button 
+                onClick={() => setIsSidebarOpen(true)}
+                className="lg:hidden p-2 -ml-2 text-slate-500 hover:bg-slate-50 rounded-lg"
+               >
+                 <Menu className="w-6 h-6" />
+               </button>
+               <h2 className="text-lg font-bold text-slate-800">
+                 {mode === AppMode.DASHBOARD ? 'Dashboard' : (navItems.find(n => n.id === mode)?.label || 'Edu Spark AI')}
+               </h2>
+            </div>
+            
+            <div className="flex items-center gap-4">
+              {user && (
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-full">
+                  <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
+                  <span className="text-sm font-bold text-slate-700">{userProfile.credits}</span>
+                </div>
+              )}
+            </div>
+          </header>
 
-        {/* Content Scroll Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
-          <div className="max-w-6xl mx-auto">
-             {renderContent()}
+          {/* Content Scroll Area */}
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 custom-scrollbar">
+            <div className="max-w-4xl mx-auto">
+               {renderContent()}
+            </div>
           </div>
         </div>
-      </main>
+      </div>
+
+      {/* Background Blobs (Global Backdrop) */}
+      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 -left-10 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute top-0 -right-10 w-96 h-96 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-10 left-1/4 w-96 h-96 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+      </div>
 
       {/* Modals */}
       {showAuthModal && (
