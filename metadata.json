@@ -1,0 +1,8 @@
+{
+  "name": "Edu Spark AI",
+  "description": "An all-in-one AI study companion that generates summaries, quizzes, and essays based on your curriculum, featuring an intelligent AI tutor.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
